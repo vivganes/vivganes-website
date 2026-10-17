@@ -3,6 +3,16 @@ import Layout from '../layouts/Layout.astro';
 
 const projects = [
   {
+    name: "qiskit-dj",
+    description: "Quantum DJ Booth: an interactive 2-qubit classroom simulator. Build circuits, hear superposition as mixed tracks, and measure to drop one. Listed in the official Qiskit Ecosystem.",
+    github: "https://github.com/vivganes/qiskit-dj",
+    language: "Python",
+    topics: ["Qiskit", "Quantum Computing", "Education", "Qiskit Ecosystem"],
+    license: "MIT",
+    featured: true,
+    lastUpdated: "Oct 2026"
+  },
+  {
     name: "oh-my-ralph",
     description: "Opinionated Ralph Wiggum loop implemented in Python. A framework for AI-assisted development workflows that works with OpenCode, Copilot, and other AI coding tools. Implements the Ralph Wiggum loop pattern for iterative development.",
     github: "https://github.com/vivganes/oh-my-ralph",
@@ -69,6 +79,14 @@ const contributions = [
     prUrl: "https://github.com/microsoft/vscode/commit/3c28bca79000a97e1211d1b733e7ebdef280a620",
     prNumber: "Contributions",
     featured: true
+  },
+  {
+    name: "Qiskit",
+    description: "Fixed a usize underflow in Qiskit's Rust-accelerated quantum Shannon decomposition that crashed synthesis of 0-qubit (1x1) unitaries. Root-caused, regression-tested, and AI use disclosed.",
+    repo: "Qiskit/qiskit",
+    prUrl: "https://github.com/Qiskit/qiskit/pull/17046",
+    prNumber: "#17046",
+    featured: false
   },
   {
     name: "Spring Boot",
@@ -267,7 +285,7 @@ const contributions = [
               </svg>
             </div>
             <h3>Quality First</h3>
-            <p>AI tools should enhance code quality, not compromise it. Test-driven development and engineering discipline remain paramount.</p>
+            <p>AI tools should enhance code quality, not compromise it. Test-driven development and engineering discipline remain paramount. <a href="https://github.com/Qiskit/qiskit/pull/17046" target="_blank" rel="noopener">See it in practice in my Qiskit fix</a>: AI-assisted code, human-verified root cause, regression test, and full disclosure.</p>
           </div>
 
           <div class="philosophy-card">
@@ -797,6 +815,15 @@ const contributions = [
   .philosophy-card h3 {
     font-size: 1rem;
     margin-bottom: var(--space-md);
+  }
+
+  .philosophy-card a {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .philosophy-card a:hover {
+    text-decoration: underline;
   }
 
   .philosophy-card p {

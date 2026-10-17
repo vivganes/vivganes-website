@@ -132,6 +132,11 @@ const testimonials = [];
           </article>
         ))}
       </div>
+
+      <aside class="exploring-note">
+        <span class="tag">Also exploring</span>
+        <p><strong>Quantum computing for software engineers.</strong> I'm contributing to <a href="https://github.com/Qiskit/qiskit/pull/17046" target="_blank" rel="noopener">Qiskit</a> and building teaching tools like <a href="https://github.com/vivganes/qiskit-dj" target="_blank" rel="noopener">Qiskit DJ Booth</a>, a 2-qubit classroom simulator listed in the official Qiskit Ecosystem. Interested in an intro session for your team? <a href={BOOKING_URL} target="_blank" rel="noopener">Let's talk.</a></p>
+      </aside>
     </div>
   </section>
 
@@ -617,4 +622,16 @@ const testimonials = [];
       padding: var(--space-2xl);
     }
   }
+
+  .exploring-note {
+    margin-top: var(--space-2xl);
+    padding: var(--space-xl) var(--space-2xl);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-xl);
+    text-align: center;
+  }
+  .exploring-note .tag { margin-bottom: var(--space-md); }
+  .exploring-note p { color: var(--color-text-secondary); max-width: 760px; margin: 0 auto; }
+  .exploring-note a { font-weight: 600; color: var(--color-primary); }
+  .exploring-note a:hover { text-decoration: underline; }
 </style>
