@@ -78,6 +78,31 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
+  <!-- Recently on Stage -->
+  <section class="section stage-section">
+    <div class="container">
+      <div class="stage-card">
+        <a href="/talks" class="stage-image">
+          <img
+            src="/images/roscon/roscon-stage-1600.jpg"
+            srcset="/images/roscon/roscon-stage-800.jpg 800w, /images/roscon/roscon-stage-1600.jpg 1600w"
+            sizes="(max-width: 900px) 100vw, 60vw"
+            alt="Vivek Ganesan presenting on the main stage at ROSCon India 2026"
+            width="1600" height="1067" loading="lazy" />
+        </a>
+        <div class="stage-content">
+          <span class="tag">Recently on Stage</span>
+          <h2>ROSCon India 2026</h2>
+          <p>Spoke on <strong>Physical AI on a Budget: Meta's V-JEPA 2 world model in your stack</strong> at ROSCon India 2026, IISc Bengaluru.</p>
+          <div class="stage-actions">
+            <a href="https://lnkd.in/p/gaW_BskC" target="_blank" rel="noopener" class="btn btn-primary">About the talk</a>
+            <a href="/talks" class="btn btn-secondary">See all talks</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Video Section -->
   <section class="section video-section">
     <div class="container">
@@ -527,6 +552,57 @@ import Layout from '../layouts/Layout.astro';
   }
 
   /* Video Section */
+  .stage-section {
+    background: var(--color-bg);
+  }
+
+  .stage-card {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+
+  .stage-image {
+    display: block;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .stage-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform var(--transition-fast);
+  }
+
+  .stage-image:hover img {
+    transform: scale(1.03);
+  }
+
+  .stage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .stage-content .tag {
+    margin-bottom: var(--space-md);
+  }
+
+  .stage-content p {
+    color: var(--color-text-secondary);
+    margin: var(--space-md) 0 var(--space-lg);
+  }
+
+  @media (max-width: 900px) {
+    .stage-card {
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+  }
+
   .video-section {
     background: var(--color-bg-secondary);
   }

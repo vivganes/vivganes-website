@@ -4,6 +4,7 @@ import Layout from '../layouts/Layout.astro';
 // Talks data organized by year
 const talks = {
   2026: [
+    {title: "Physical AI on a Budget: Meta's V-JEPA 2 world model in your stack", venue: "ROSCon India 2026, IISc Bengaluru", link: "https://lnkd.in/p/gaW_BskC"},
     {title: "AI Community Dev Talks @ Google Bengaluru", venue: "Google, Bengaluru, Karnataka", link:"https://www.linkedin.com/posts/vivganes_hermes-lmstudio-activity-7455424717810761728-TLSa?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAZAKdEBXnzhozsvYMpMxp0F3_tEV5PcA9c"},
     {title: "Claude Opus 4.7 Hackathon", venue: "Selected in the top 500 among 20,000 entries to submit their project",link:"https://www.linkedin.com/feed/update/urn:li:activity:7454383854477369344?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7454383854477369344%2C7454384070387572736%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287454384070387572736%2Curn%3Ali%3Aactivity%3A7454383854477369344%29"},
     {title: "OpenClaw Showcase by OpenAI", venue:"Invited to showcase my Openclaw build (Not the top 5 though)",link:"https://www.linkedin.com/posts/vivganes_i-received-an-invite-to-indias-first-ever-activity-7438443248161042432-zHzK?utm_source=share&utm_medium=member_desktop&rcm=ACoAAAZAKdEBXnzhozsvYMpMxp0F3_tEV5PcA9c"},
@@ -142,6 +143,45 @@ const years = Object.keys(talks).sort((a, b) => Number(b) - Number(a));
     </div>
   </section>
 
+  <!-- Featured: ROSCon India 2026 -->
+  <section class="section featured-talk">
+    <div class="container">
+      <div class="featured-header">
+        <span class="tag">Latest on Stage</span>
+        <h2>ROSCon India <span class="text-gradient">2026</span></h2>
+        <p><strong>Physical AI on a Budget: Meta's V-JEPA 2 world model in your stack</strong> &mdash; a talk at ROSCon India 2026 (in association with Open Robotics) at the JN Tata Auditorium, IISc Bengaluru, on 4 December 2026.</p>
+        <a href="https://lnkd.in/p/gaW_BskC" target="_blank" rel="noopener" class="btn btn-secondary featured-link">Read about the talk on LinkedIn</a>
+      </div>
+
+      <div class="featured-gallery">
+        <figure class="gallery-main">
+          <img
+            src="/images/roscon/roscon-stage-1600.jpg"
+            srcset="/images/roscon/roscon-stage-800.jpg 800w, /images/roscon/roscon-stage-1600.jpg 1600w"
+            sizes="(max-width: 900px) 100vw, 66vw"
+            alt="Vivek Ganesan presenting on the main stage at ROSCon India 2026"
+            width="1600" height="1067" />
+        </figure>
+        <figure class="gallery-side">
+          <img
+            src="/images/roscon/roscon-speaking-1600.jpg"
+            srcset="/images/roscon/roscon-speaking-800.jpg 800w, /images/roscon/roscon-speaking-1600.jpg 1600w"
+            sizes="(max-width: 900px) 100vw, 33vw"
+            alt="Vivek Ganesan speaking at the ROSCon India 2026 podium"
+            width="1600" height="1067" loading="lazy" />
+        </figure>
+        <figure class="gallery-side">
+          <img
+            src="/images/roscon/roscon-podium-1600.jpg"
+            srcset="/images/roscon/roscon-podium-800.jpg 800w, /images/roscon/roscon-podium-1600.jpg 1600w"
+            sizes="(max-width: 900px) 100vw, 33vw"
+            alt="Vivek Ganesan at the podium during his ROSCon India 2026 talk"
+            width="1600" height="1067" loading="lazy" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
   <!-- Timeline -->
   <section class="section timeline-section" id="talks-timeline">
     <div class="container">
@@ -229,6 +269,76 @@ const years = Object.keys(talks).sort((a, b) => Number(b) - Number(a));
 </Layout>
 
 <style>
+  /* Featured talk gallery */
+  .featured-talk {
+    background: var(--color-bg);
+  }
+
+  .featured-header {
+    max-width: 760px;
+    margin-bottom: var(--space-2xl);
+  }
+
+  .featured-header .tag {
+    margin-bottom: var(--space-md);
+  }
+
+  .featured-link {
+    margin-top: var(--space-lg);
+  }
+
+  .featured-header p {
+    color: var(--color-text-secondary);
+    margin-top: var(--space-md);
+  }
+
+  .featured-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: var(--space-md);
+  }
+
+  .featured-gallery figure {
+    margin: 0;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .gallery-main {
+    grid-row: 1 / span 2;
+  }
+
+  .featured-gallery img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-fast);
+  }
+
+  .featured-gallery figure:hover img {
+    transform: scale(1.03);
+  }
+
+  @media (max-width: 900px) {
+    .featured-gallery {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto;
+    }
+
+    .gallery-main {
+      grid-row: auto;
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .featured-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
   /* Page Hero */
   .page-hero {
     padding: var(--space-3xl) 0 var(--space-2xl);
